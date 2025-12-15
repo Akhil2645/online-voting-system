@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Results</h2>
+
+<table>
+    <tr>
+        <th>Symbol</th>
+        <th>Candidate</th>
+        <th>Party</th>
+        <th>Votes</th>
+    </tr>
+
+    {% for c in candidates %}
+    <tr>
+        <td>{{ c.symbol }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.party }}</td>
+        <td>{{ c.votes }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<canvas id="resultsChart"></canvas>
+
+<script>
+    const labels = {{ names|tojson }};
+    const dataVotes = {{ votes|tojson }};
+
+    const ctx = document.getElementById('resultsChart').getContext('2d');
+    const resultsChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Votes',
+                data: dataVotes
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    precision: 0
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

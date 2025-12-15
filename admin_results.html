@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Admin Results View</h2>
+
+<table>
+    <tr>
+        <th>Symbol</th>
+        <th>Candidate</th>
+        <th>Party</th>
+        <th>Votes</th>
+    </tr>
+
+    {% for c in candidates %}
+    <tr>
+        <td>{{ c.symbol }}</td>
+        <td>{{ c.name }}</td>
+        <td>{{ c.party }}</td>
+        <td>{{ c.votes }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<canvas id="adminResultsChart"></canvas>
+
+<script>
+    const labelsAdmin = {{ names|tojson }};
+    const votesAdmin = {{ votes|tojson }};
+
+    const ctxAdmin = document.getElementById('adminResultsChart').getContext('2d');
+    const adminResultsChart = new Chart(ctxAdmin, {
+        type: 'bar',
+        data: {
+            labels: labelsAdmin,
+            datasets: [{
+                label: 'Votes',
+                data: votesAdmin
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    precision: 0
+                }
+            }
+        }
+    });
+</script>
+
+<div class="small-link">
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+</div>
+{% endblock %}

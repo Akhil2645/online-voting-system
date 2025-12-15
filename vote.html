@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Welcome, {{ user_name }}</h2>
+<p style="text-align:center; font-size:14px;">Your Voter ID: <strong>{{ voter_id }}</strong></p>
+
+{% if has_voted %}
+    <p style="text-align:center; font-weight:600;">You have already voted ✔</p>
+{% else %}
+    <form method="POST">
+        <h3>Select a Candidate</h3>
+
+        {% for c in candidates %}
+            <label class="vote-option">
+                <input type="radio" name="candidate_id" value="{{ c.id }}" required>
+                <strong>{{ c.symbol }} {{ c.name }}</strong> — {{ c.party }}
+            </label>
+        {% endfor %}
+
+        <button type="submit">Submit Vote</button>
+    </form>
+{% endif %}
+{% endblock %}

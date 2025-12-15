@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add Candidate</h2>
+
+<form method="POST">
+    <label>Candidate Name</label>
+    <input type="text" name="name" required>
+
+    <label>Party</label>
+    <input type="text" name="party" required>
+
+    <label>Symbol (emoji/text)</label>
+    <input type="text" name="symbol" placeholder="🦅, 🌾, ⚙️ etc">
+
+    <button type="submit">Add Candidate</button>
+</form>
+
+<div class="small-link">
+    <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+</div>
+{% endblock %}

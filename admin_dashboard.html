@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h4>Total Voters</h4>
+        <p>{{ total_voters }}</p>
+    </div>
+    <div class="stat-card">
+        <h4>Total Candidates</h4>
+        <p>{{ total_candidates }}</p>
+    </div>
+    <div class="stat-card">
+        <h4>Total Votes Cast</h4>
+        <p>{{ total_votes }}</p>
+    </div>
+</div>
+
+<div class="small-link" style="margin-top:20px;">
+    <a href="{{ url_for('admin_add_candidate') }}">➕ Add Candidate</a> |
+    <a href="{{ url_for('admin_results') }}">📊 View Detailed Results</a> |
+    <a href="{{ url_for('admin_logout') }}">Logout Admin</a>
+</div>
+{% endblock %}
